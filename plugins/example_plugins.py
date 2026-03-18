@@ -5,8 +5,14 @@ Ce plugin démontre comment créer un plugin personnalisé
 
 import asyncio
 import logging
+import sys
 from datetime import datetime
-from ..plugins import BasePlugin
+from pathlib import Path
+
+# Ajouter le répertoire parent au PYTHONPATH
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from src.plugins import BasePlugin
 
 logger = logging.getLogger(__name__)
 

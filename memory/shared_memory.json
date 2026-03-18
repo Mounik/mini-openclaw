@@ -1,16 +1,16 @@
 {
   "test": {
-    "value": "valeur",
-    "timestamp": "2026-03-18T07:53:24.940266",
+    "value": "value",
+    "timestamp": "2026-03-18T08:31:53.612008",
     "ttl": null
   },
   "agent_test_agent_created": {
     "value": {
       "agent_id": "test_agent",
       "model": "phi3",
-      "timestamp": "2026-03-18T07:54:02.049835"
+      "timestamp": "2026-03-18T08:31:37.074530"
     },
-    "timestamp": "2026-03-18T07:54:02.049841",
+    "timestamp": "2026-03-18T08:31:37.074541",
     "ttl": null
   },
   "test_integration": {
@@ -30,6 +30,15 @@
       "gateway_status": "running"
     },
     "timestamp": "2026-03-18T07:59:14.538035",
+    "ttl": null
+  },
+  "agent_test_created": {
+    "value": {
+      "agent_id": "test",
+      "model": "phi3",
+      "timestamp": "2026-03-18T08:31:53.638880"
+    },
+    "timestamp": "2026-03-18T08:31:53.638887",
     "ttl": null
   }
 }

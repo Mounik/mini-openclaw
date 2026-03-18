@@ -8,11 +8,19 @@ import signal
 import sys
 from pathlib import Path
 
-from .src.gateway import WebSocketGateway
-from .src.agents import AgentManager
-from .src.plugins import PluginManager
-from .src.memory import SharedMemory
-from .src.config import LOG_FILE, LOG_LEVEL
+# Support both script execution and module import
+try:
+    from .src.gateway import WebSocketGateway
+    from .src.agents import AgentManager
+    from .src.plugins import PluginManager
+    from .src.memory import SharedMemory
+    from .src.config import LOG_FILE, LOG_LEVEL
+except ImportError:
+    from src.gateway import WebSocketGateway
+    from src.agents import AgentManager
+    from src.plugins import PluginManager
+    from src.memory import SharedMemory
+    from src.config import LOG_FILE, LOG_LEVEL
 
 def setup_logging():
     """Configurer le logging"""
@@ -31,10 +39,10 @@ class MiniOpenClaw:
     """Application principale Mini-OpenClaw"""
     
     def __init__(self):
-        self.gateway: WebSocketGateway = None
-        self.agent_manager: AgentManager = None
-        self.plugin_manager: PluginManager = None
-        self.memory: SharedMemory = None
+        self.gateway: WebSocketGateway | None = None
+        self.agent_manager: AgentManager | None = None
+        self.plugin_manager: PluginManager | None = None
+        self.memory: SharedMemory | None = None
         self.running = False
         
     async def start(self):
@@ -101,22 +109,16 @@ class MiniOpenClaw:
         """Gérer les signaux d'arrêt"""
         logger = logging.getLogger(__name__)
         logger.info(f"Signal reçu: {signum}")
-        
-        # Créer une tâche asynchrone pour l'arrêt
-        if hasattr(self, '_loop'):
-            asyncio.create_task(self.stop())
-            self._loop.stop()
+        self.running = False
 
 async def main():
     """Fonction principale"""
     app = MiniOpenClaw()
     
-    # Configurer gestion des signaux
-    loop = asyncio.get_event_loop()
-    app._loop = loop
+    loop = asyncio.get_running_loop()
     
     for sig in [signal.SIGINT, signal.SIGTERM]:
-        loop.add_signal_handler(sig, app.handle_signal, sig, None)
+        loop.add_signal_handler(sig, lambda: asyncio.create_task(app.stop()))
     
     try:
         await app.start()

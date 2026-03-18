@@ -3,7 +3,6 @@ Tests pour Mini-OpenClaw
 """
 
 import asyncio
-import pytest
 import json
 from pathlib import Path
 from datetime import datetime

@@ -9,7 +9,6 @@ from datetime import datetime
 from dataclasses import dataclass, field
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from langgraph.graph import StateGraph
-from langgraph.prebuilt import ToolNode
 from langgraph.checkpoint.memory import MemorySaver
 from ollama import AsyncClient
 
@@ -30,7 +29,7 @@ class AgentState:
 class Agent:
     """Agent individuel avec LangChain et Ollama"""
     
-    def __init__(self, agent_id: str, model_name: str = None, system_prompt: str = None):
+    def __init__(self, agent_id: str, model_name: str | None = None, system_prompt: str | None = None):
         self.agent_id = agent_id
         self.model_name = model_name or DEFAULT_MODEL
         self.system_prompt = system_prompt or f"Vous êtes l'agent {agent_id}. Vous êtes un assistant IA utile et concis."
@@ -51,11 +50,11 @@ class Agent:
             try:
                 # Préparer les messages
                 messages = [{"role": "system", "content": self.system_prompt}]
-                messages.extend([
-                    {"role": "user" if isinstance(msg, HumanMessage) else "assistant", 
-                     "content": msg.content}
-                    for msg in state.messages
-                ])
+                for msg in state.messages:
+                    if isinstance(msg, HumanMessage):
+                        messages.append({"role": "user", "content": str(msg.content)})
+                    else:
+                        messages.append({"role": "assistant", "content": str(msg.content)})
                 
                 # Générer réponse avec Ollama
                 response = await self.client.chat(
@@ -93,7 +92,7 @@ class Agent:
         memory_saver = MemorySaver()
         self.graph = workflow.compile(checkpointer=memory_saver)
         
-    async def process_message(self, message: str, context: Dict[str, Any] = None) -> str:
+    async def process_message(self, message: str, context: Dict[str, Any] | None = None) -> str:
         """Traiter un message et générer une réponse"""
         try:
             # Utiliser Ollama directement pour éviter les problèmes de configuration
@@ -118,7 +117,7 @@ class Agent:
                 "timestamp": self.state.timestamp
             })
             
-            return response["message"]["content"]
+            return str(response["message"]["content"])
             
         except Exception as e:
             logger.error(f"Erreur traitement message agent {self.agent_id}: {e}")
@@ -142,14 +141,13 @@ class AgentManager:
         self.agents: Dict[str, Agent] = {}
         self.memory = SharedMemory()
         self.coordinator_graph = None
-        self._setup_coordinator()
         
     def _setup_coordinator(self):
         """Configurer l'agent coordinateur"""
         # TODO: Implémenter coordinateur d'agents
         pass
         
-    async def create_agent(self, agent_id: str, model_name: str = None, system_prompt: str = None) -> Agent:
+    async def create_agent(self, agent_id: str, model_name: str | None = None, system_prompt: str | None = None) -> Agent:
         """Créer un nouvel agent"""
         if len(self.agents) >= MAX_AGENTS:
             raise ValueError(f"Nombre maximum d'agents atteint: {MAX_AGENTS}")
@@ -188,21 +186,21 @@ class AgentManager:
             agent_info.append(info)
         return agent_info
     
-    async def send_message_to_agent(self, agent_id: str, message: str, context: Dict[str, Any] = None) -> str:
+    async def send_message_to_agent(self, agent_id: str, message: str, context: Dict[str, Any] | None = None) -> str:
         """Envoyer un message à un agent spécifique"""
         agent = await self.get_agent(agent_id)
         if not agent:
             return f"Agent non trouvé: {agent_id}"
         
-        return await agent.process_message(message, context)
+        return await agent.process_message(message, context or {})
     
-    async def broadcast_message(self, message: str, context: Dict[str, Any] = None) -> Dict[str, str]:
+    async def broadcast_message(self, message: str, context: Dict[str, Any] | None = None) -> Dict[str, str]:
         """Diffuser un message à tous les agents"""
         results = {}
         
         for agent_id, agent in self.agents.items():
             try:
-                response = await agent.process_message(message, context)
+                response = await agent.process_message(message, context or {})
                 results[agent_id] = response
             except Exception as e:
                 logger.error(f"Erreur broadcast à {agent_id}: {e}")

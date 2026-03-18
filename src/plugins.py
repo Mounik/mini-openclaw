@@ -4,6 +4,7 @@ Système de plugins extensible
 
 import os
 import sys
+import asyncio
 import importlib
 import importlib.util
 import logging
@@ -25,7 +26,7 @@ class PluginInfo:
     description: str
     author: str
     enabled: bool = True
-    path: Path = None
+    path: Path | None = None
 
 class BasePlugin(ABC):
     """Classe de base pour les plugins"""
@@ -81,6 +82,10 @@ class PluginManager:
             spec = importlib.util.spec_from_file_location(
                 plugin_path.stem, plugin_path
             )
+            if spec is None or spec.loader is None:
+                logger.error(f"Spec invalide pour {plugin_path}")
+                return False
+            
             module = importlib.util.module_from_spec(spec)
             
             # Ajouter au système de modules
@@ -122,7 +127,7 @@ class PluginManager:
             logger.error(f"Erreur chargement plugin {plugin_path}: {e}")
             return False
     
-    async def load_plugins_from_directory(self, directory: Path = None) -> int:
+    async def load_plugins_from_directory(self, directory: Path | None = None) -> int:
         """Charger tous les plugins d'un répertoire"""
         if directory is None:
             directory = PLUGINS_DIR
@@ -216,7 +221,7 @@ class PluginManager:
     
     async def shutdown_all(self):
         """Arrêter tous les plugins"""
-        for name, plugin in self.plugins.items():
+        for name, plugin in list(self.plugins.items()):
             try:
                 await plugin.shutdown()
                 logger.info(f"Plugin arrêté: {name}")
@@ -270,8 +275,6 @@ class StatsPlugin(BasePlugin):
                 "timestamp": datetime.now().isoformat()
             }
         except ImportError:
-            # Fallback si psutil n'est pas installé
-            from datetime import datetime
             return {
                 "cpu_percent": "N/A (psutil non installé)",
                 "memory_percent": "N/A (psutil non installé)", 

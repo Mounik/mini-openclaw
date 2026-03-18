@@ -5,6 +5,10 @@ Configuration et constantes du système
 import os
 from pathlib import Path
 from typing import Optional
+from dotenv import load_dotenv
+
+# Charger le fichier .env
+load_dotenv()
 
 # Chemins
 BASE_DIR = Path(__file__).parent.parent

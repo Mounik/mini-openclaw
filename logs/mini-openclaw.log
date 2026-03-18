@@ -1,0 +1,57 @@
+2026-03-18 08:33:17,746 - __main__ - INFO - Démarrage Mini-OpenClaw...
+2026-03-18 08:33:17,747 - src.memory - INFO - Mémoire chargée: 5 entrées
+2026-03-18 08:33:17,747 - src.memory - INFO - Système de mémoire partagée démarré
+2026-03-18 08:33:17,747 - __main__ - INFO - Mémoire partagée démarrée
+2026-03-18 08:33:17,747 - __main__ - INFO - Gestionnaire d'agents prêt
+2026-03-18 08:33:17,747 - src.gateway - INFO - Démarrage gateway WebSocket sur localhost:8765
+2026-03-18 08:33:17,758 - websockets.server - INFO - server listening on 127.0.0.1:8765
+2026-03-18 08:33:17,758 - src.gateway - INFO - Gateway WebSocket démarré sur ws://localhost:8765
+2026-03-18 08:33:17,759 - src.memory - INFO - Mémoire chargée: 5 entrées
+2026-03-18 08:33:17,759 - src.memory - INFO - Système de mémoire partagée démarré
+2026-03-18 08:33:17,759 - __main__ - INFO - Gateway WebSocket démarré sur ws://localhost:8765
+2026-03-18 08:33:17,759 - src.plugins - INFO - Chargement plugin: /home/mounik/Download/mini-openclaw/plugins/example_plugins.py
+2026-03-18 08:33:17,760 - example_plugins - INFO - CalculatorPlugin initialisé
+2026-03-18 08:33:17,760 - src.plugins - INFO - Plugin chargé: CalculatorPlugin
+2026-03-18 08:33:17,760 - example_plugins - INFO - WeatherPlugin initialisé
+2026-03-18 08:33:17,760 - src.plugins - INFO - Plugin chargé: WeatherPlugin
+2026-03-18 08:33:17,760 - src.plugins - INFO - Plugins chargés: 1
+2026-03-18 08:33:17,760 - __main__ - INFO - Plugins chargés: 1
+2026-03-18 08:33:17,782 - src.agents - INFO - Agent créé: assistant (modèle: phi3)
+2026-03-18 08:33:17,782 - __main__ - INFO - Agent par défaut créé: assistant
+2026-03-18 08:33:17,782 - __main__ - INFO - Mini-OpenClaw démarré avec succès!
+2026-03-18 08:35:00,782 - __main__ - INFO - Arrêt Mini-OpenClaw...
+2026-03-18 08:35:00,782 - websockets.server - INFO - server closing
+2026-03-18 08:35:00,783 - websockets.server - INFO - server closed
+2026-03-18 08:35:00,783 - src.gateway - INFO - Gateway WebSocket arrêté
+2026-03-18 08:35:00,783 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:35:00,786 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:35:00,786 - example_plugins - INFO - CalculatorPlugin arrêté
+2026-03-18 08:35:00,786 - src.plugins - INFO - Plugin arrêté: CalculatorPlugin
+2026-03-18 08:35:00,786 - example_plugins - INFO - WeatherPlugin arrêté
+2026-03-18 08:35:00,786 - src.plugins - INFO - Plugin arrêté: WeatherPlugin
+2026-03-18 08:35:00,787 - __main__ - INFO - Mini-OpenClaw arrêté
+2026-03-18 08:35:51,890 - __main__ - INFO - Arrêt Mini-OpenClaw...
+2026-03-18 08:35:51,890 - src.gateway - INFO - Gateway WebSocket arrêté
+2026-03-18 08:35:51,891 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:35:51,892 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:35:51,893 - __main__ - INFO - Mini-OpenClaw arrêté
+2026-03-18 08:36:18,268 - __main__ - INFO - Arrêt Mini-OpenClaw...
+2026-03-18 08:36:18,268 - src.gateway - INFO - Gateway WebSocket arrêté
+2026-03-18 08:36:18,269 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:36:18,273 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:36:18,273 - __main__ - INFO - Mini-OpenClaw arrêté
+2026-03-18 08:36:18,429 - __main__ - INFO - Arrêt Mini-OpenClaw...
+2026-03-18 08:36:18,429 - src.gateway - INFO - Gateway WebSocket arrêté
+2026-03-18 08:36:18,430 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:36:18,431 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:36:18,431 - __main__ - INFO - Mini-OpenClaw arrêté
+2026-03-18 08:37:43,792 - __main__ - INFO - Démarrage Mini-OpenClaw...
+2026-03-18 08:37:43,792 - src.memory - INFO - Mémoire chargée: 5 entrées
+2026-03-18 08:37:43,793 - src.memory - INFO - Système de mémoire partagée démarré
+2026-03-18 08:37:43,793 - __main__ - INFO - Mémoire partagée démarrée
+2026-03-18 08:37:43,793 - __main__ - INFO - Gestionnaire d'agents prêt
+2026-03-18 08:37:43,793 - src.gateway - INFO - Démarrage gateway WebSocket sur localhost:8766
+2026-03-18 08:37:43,795 - __main__ - INFO - Arrêt Mini-OpenClaw...
+2026-03-18 08:37:43,795 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:37:43,796 - src.memory - INFO - Système de mémoire partagée arrêté
+2026-03-18 08:37:43,796 - __main__ - INFO - Mini-OpenClaw arrêté
