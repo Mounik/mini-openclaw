@@ -1,0 +1,35 @@
+{
+  "test": {
+    "value": "valeur",
+    "timestamp": "2026-03-18T07:53:24.940266",
+    "ttl": null
+  },
+  "agent_test_agent_created": {
+    "value": {
+      "agent_id": "test_agent",
+      "model": "phi3",
+      "timestamp": "2026-03-18T07:54:02.049835"
+    },
+    "timestamp": "2026-03-18T07:54:02.049841",
+    "ttl": null
+  },
+  "test_integration": {
+    "value": {
+      "timestamp": "2026-03-18T07:55:04.798596",
+      "agents_count": 1,
+      "plugin_result": "Echo: Test int\u00e9gration!"
+    },
+    "timestamp": "2026-03-18T07:55:04.798602",
+    "ttl": null
+  },
+  "demo_data": {
+    "value": {
+      "demo_timestamp": "2026-03-18T07:59:14.538026",
+      "agents_count": 2,
+      "plugins_loaded": 2,
+      "gateway_status": "running"
+    },
+    "timestamp": "2026-03-18T07:59:14.538035",
+    "ttl": null
+  }
+}
