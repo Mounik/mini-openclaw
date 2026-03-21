@@ -4,16 +4,35 @@ Gestionnaire d'agents multi-agents avec LangGraph
 
 import asyncio
 import logging
+import os
 from typing import Dict, List, Optional, Any, Callable
 from datetime import datetime
 from dataclasses import dataclass, field
-from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
-from langgraph.graph import StateGraph
-from langgraph.checkpoint.memory import MemorySaver
+
+# Imports conditionnels pour compatibilité
+try:
+    from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
+    from langgraph.graph import StateGraph
+    from langgraph.checkpoint.memory import MemorySaver
+    LANGGRAPH_AVAILABLE = True
+except ImportError:
+    LANGGRAPH_AVAILABLE = False
+    print("⚠️  LangGraph non disponible - mode simplifié activé")
+
+try:
+    from langchain_ollama import ChatOllama
+    OLLAMA_LANGCHAIN_AVAILABLE = True
+except ImportError:
+    OLLAMA_LANGCHAIN_AVAILABLE = False
+
 from ollama import AsyncClient
 
-from .config import MAX_AGENTS, AGENT_TIMEOUT, DEFAULT_MODEL, LIGHTWEIGHT_MODELS
-from .memory import SharedMemory
+try:
+    from .config import MAX_AGENTS, AGENT_TIMEOUT, DEFAULT_MODEL, LIGHTWEIGHT_MODELS
+    from .memory import SharedMemory
+except ImportError:
+    from config import MAX_AGENTS, AGENT_TIMEOUT, DEFAULT_MODEL, LIGHTWEIGHT_MODELS
+    from memory import SharedMemory
 
 logger = logging.getLogger(__name__)
 

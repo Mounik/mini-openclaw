@@ -8,6 +8,13 @@ import signal
 import sys
 from pathlib import Path
 
+# Charger les variables d'environnement depuis .env
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass  # python-dotenv non installé
+
 # Support both script execution and module import
 try:
     from .src.gateway import WebSocketGateway
